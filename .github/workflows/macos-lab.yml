@@ -93,6 +93,12 @@ jobs:
         with:
           path: device
           submodules: recursive
+      - name: Point sheng at the unixnu partition
+        run: |
+          sed -i 's/static const char wanted\[\] = "userdata";/static const char wanted[] = "unixnu";/' device/drivers/ShengUfs/RootLayout.h
+          grep -n 'wanted\[\]' device/drivers/ShengUfs/RootLayout.h
+          sed -i 's/CONFIG_XNU_SOURCE_STORAGE_TABLES="userdata"/CONFIG_XNU_SOURCE_STORAGE_TABLES="unixnu"/' device/configs/sheng_macos_defconfig
+          grep -n SOURCE_STORAGE_TABLES device/configs/sheng_macos_defconfig
       - name: Check out core sources
         uses: actions/checkout@v4
         with:
